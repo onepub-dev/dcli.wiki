@@ -27,11 +27,14 @@ exit codes are pure evil and they are the reason Exceptions were invented.
 
 If any OS command is called and it returns a non-zero exit code then you MUST through an exception derived from DShellException.
 
+# Global Settings
+The Settings class is the correct place to store any global settings.
+
 Note: 
 * dshell uses strong mode and as such ALL code MUST be fully typed. 
 * Use of dynamic is almost never acceptable.
 
-Things to check:
+# Things to check:
 * Ensure that your code has been formatted using drtfmt.
 * Ensure that you code has no warnings or errors with the exclusion of TODOs.
 * Comment your code.
