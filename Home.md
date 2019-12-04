@@ -13,6 +13,20 @@ know if the effort has gone stale.
 
 Make your code changes and submit a Pull Request.
 
+# No Futures
+You are likely to need to use futures under the hood but the user level API that DShell exposes MUST not expose any futures.
+Use waitForEx to absorb any futures.
+
+
+# Exceptions and exit code
+All exceptions throw MUST be derived from DShellException.
+
+Invalid command line arguments MUST throw an exception that derives from  CommandLineException
+
+exit codes are pure evil and they are the reason Exceptions were invented.
+
+If any OS command is called and it returns a non-zero exit code then you MUST through an exception derived from DShellException.
+
 Note: 
 * dshell uses strong mode and as such ALL code MUST be fully typed. 
 * Use of dynamic is almost never acceptable.
