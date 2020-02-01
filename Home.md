@@ -48,7 +48,19 @@ Note:
 *
 
 ## The development cycle
-As a developer and user of dshell you will want to maintain a running version of dshell. Ideally you want to this to be your current source code when you are running tests and the latest stable build when you are not actively developing.
+Start by forking the dshell project on git hub
+https://help.github.com/en/github/getting-started-with-github/fork-a-repo
+
+Now clone the fork to your local machine:
+
+```
+cd ~
+git clone https://github.com/YOUR-USERNAME/dshell
+```
+
+You are now ready to start making a contribution to DShell.
+
+As a developer and user of Dshell you will want to maintain a running version of Dshell. Ideally you want to this to be your current source code when you are running tests and the latest stable build when you are not actively developing.
 
 The dshell source code ships with a no. of tools (written in dshell) to help you cycle between developer and user mode.
 
