@@ -49,6 +49,7 @@ Note:
 
 ## The development cycle
 Start by forking the dshell project on git hub
+
 https://help.github.com/en/github/getting-started-with-github/fork-a-repo
 
 Now clone the fork to your local machine:
@@ -73,6 +74,7 @@ Running activate_local will update your dshell install to use your local source 
 You MUST NOT run activate_local from within the dshell directory!!!
 
 To run activate_local:
+
 If your dshell development tree is located at ~/dshell
 ```
 cd ~
@@ -84,26 +86,40 @@ To switch back to the pub-cache version of dshell
 pub global activate dshell
 ```
 
-### run_unit_tests.dart
+## Running unit tests.
 
-You can run unit tests from with vscode using the standard unit test tools.
+Running DShell unit tests can be a little tricky as they perform write operations on your file system.
+In particular the install unit tests will delete your dshell installation which is rather inconvenient.
+
+DShell ships with a number of tools to help you manage this problem.
+
+DShell unit tests are split into two folders.
+`dshell/tests`
+Is the standard location for unit tests. 
+You can run these unit tests from within vscode using the standard unit test tools.
+
+These unit tests all write to your `/tmp` folder and are safe to run.
+
 You can also run the unit tests from the cli by running:
 
 ```
+cd ~/dshell
 tool/run_unit_tests.dart
 ```
 Alternatively you can run the unit tests from a docker container as noted below.
 
 ## install unit_tests.
-The install unit_tests are by design desctructive as they need to delete your current dshell install and recreated it.
+The install unit_tests are located under `dshell/test_install`
+
+These unit tests are by design destructive as they need to delete your current dshell install and recreated it.
 
 To avoid interfering with your local system the Dshell source includes a number of docker containers to run your unit tests.
 
-Under the dshell/docker folder you will find docker containers and dshell scripts to run those containers.
+Under the `dshell/docker` folder you will find docker containers and dshell scripts to run those containers.
 
 To run the install unit_test there are two containers and two dshell scripts.
 
-install.local.df and install.local.dart
+`install.local.df and install.local.dart`
 
 The install.local pair allow you to run the unit tests using your local dshell source.
 To run the install unit tests run:
@@ -112,8 +128,9 @@ cd dshell/docker
 ./install.local.dart
 ```
 
-install.clone.df and install.clone.dart
-This pair runs the install scripts by first cloning the git repo and running the scripts agains the cloned repo.
+`install.clone.df and install.clone.dart`
+
+This pair runs the install scripts by first cloning the git repo and running the scripts against the cloned repo.
 
 The docker file pulls the repo from the main dshell github site. You may want to modify the repo to point to your forked repo.
 
@@ -124,10 +141,6 @@ cd dshell/docker
 ./install.clone.dart
 ```
 
-## Running unit tests.
-
-Running DShell unit tests can be a little tricky as they perform write operations on your file system.
-In particular the install unit tests will delete your dshell installation which is rather inconvenient.
 
 ## Releasing code
 
