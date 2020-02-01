@@ -94,8 +94,7 @@ In particular the install unit tests will delete your dshell installation which 
 DShell ships with a number of tools to help you manage this problem.
 
 DShell unit tests are split into two folders.
-`dshell/tests`
-Is the standard location for unit tests. 
+`dshell/tests` is the standard location for unit tests. 
 You can run these unit tests from within vscode using the standard unit test tools.
 
 These unit tests all write to your `/tmp` folder and are safe to run.
@@ -111,7 +110,7 @@ Alternatively you can run the unit tests from a docker container as noted below.
 ## install unit_tests.
 The install unit_tests are located under `dshell/test_install`
 
-These unit tests are by design destructive as they need to delete your current dshell install and recreated it.
+These unit tests are, by design, destructive as they need to delete your current dshell install and recreated it.
 
 To avoid interfering with your local system the Dshell source includes a number of docker containers to run your unit tests.
 
@@ -140,6 +139,14 @@ To run the dshell install unit tests from the cloned git repo run:
 cd dshell/docker
 ./install.clone.dart
 ```
+
+## Raising a Pull Request (PR)
+
+https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request
+
+Your PR should be created on a separate branch to allow it to be merged and tested against the DShell repository before we merge it into the DShell main branch.
+
+To have your code changes accepted into the main DShell repository on github you will need to create a PR.
 
 
 ## Releasing code
