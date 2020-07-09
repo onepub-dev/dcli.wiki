@@ -72,7 +72,8 @@ Attach to the DShell cli.
 
 ```
 docker run -v dshell_scripts:/home/scripts --network host -it dshellfordart/dshell /bin/bash
-bash> cd /home/scripts
+bash:/> cd /home/scripts
+bash:/home/scripts> dshell create hellow.dart
 ```
 
 The volume is mounted to `/home/scripts` within your dshell container.
