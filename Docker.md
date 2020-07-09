@@ -10,22 +10,50 @@ You can add DShell to your own Dockerfile.
 This will allow you to run DShell scripts as part of the Docker deployment process as well as running DShell scripts within the final docker container.
 
 DShell is installed into the root user (as is normal for a Docker container).
+Installers exist for Linux, Windows and Mac OSX.
+
+Just change the wget path to obtain the correct installer:
+
+Linux path
+```docker
+RUN wget https://github.com/bsutton/dshell/raw/master/bin/linux/dshell_install
+RUN chmod +x dshell_install
+RUN ./dshell_install
+ENV PATH="${PATH}":/usr/bin/dart/bin:/root/.pub-cache/bin
+```
+
+Windows path:
+```docker
+RUN wget https://github.com/bsutton/dshell/raw/master/bin/windows/dshell_install
+RUN ./dshell_install.exe
+
+# TODO correct this path
+ENV PATH="${PATH}":/usr/bin/dart/bin:/root/.pub-cache/bin
+```
+
+Mac OSX path:
+```docker
+RUN wget https://github.com/bsutton/dshell/raw/master/bin/osx/dshell_install
+RUN chmod +x dshell_install
+RUN ./dshell_install
+
+# TODO correct this path
+ENV PATH="${PATH}":/usr/bin/dart/bin:/root/.pub-cache/bin
+```
+
+## Upgrading DShell in your docker image.
+
+After building your docker image you may need to force an upgrade of the Dshell version.
+
+You can simply recreate your docker image or to save time you can just up use this one trick (sorry) to force docker to just rebuild the Dshell install (and subsequent steps in your docker file).
+
+Add the following line just before the call to wget.
+
+If you want to force an upgrade of DShell just increment the no. and run docker build.
+
 
 ```docker
-# DSHELL
-#
-# Changing the following no. will cause docker to install the latest dshell.
-# Use this to force your Docker image to upgrade to the latest dshell.
 ARG PULL_LATEST_DSHELL_INSTALL=1
-# get the Linux installer
-RUN wget https://github.com/bsutton/dshell/raw/master/bin/linux/dshell_install
-# Make the installer executable
-RUN chmod +x dshell_install
-RUN echo 'installing dshell'
-# run the install
-RUN ./dshell_install
-# add dshell to the Docker env so you can run dshell scripts whilst deployment your docker image.
-ENV PATH="${PATH}":/usr/bin/dart/bin:/root/.pub-cache/bin
 ```
 
 # Using the DShell docker image
@@ -44,7 +72,11 @@ Attach to the DShell cli.
 
 ```
 docker run -v dshell_scripts:/home/scripts --network host -it dshellfordart/dshell /bin/bash
+docker> cd /home/scripts
 ```
+
+The volume is mounted to `/home/scripts` within your dshell container.
+
 vi is included in the container.
 
 Alternatively you can install and run dshell directly from your cli:
