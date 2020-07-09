@@ -20,7 +20,7 @@ RUN apt install --no-install-recommends -y wget
 RUN wget https://github.com/bsutton/dshell/raw/master/bin/linux/dshell_install
 RUN chmod +x dshell_install
 RUN ./dshell_install
-ENV PATH="${PATH}":/usr/bin/dart/bin:/root/.pub-cache/bin
+ENV PATH="${PATH}:/usr/bin/dart/bin:/root/.pub-cache/bin"
 ```
 
 Windows path:
@@ -29,7 +29,7 @@ RUN wget https://github.com/bsutton/dshell/raw/master/bin/windows/dshell_install
 RUN ./dshell_install.exe
 
 # TODO correct this path
-ENV PATH="${PATH}":/usr/bin/dart/bin:/root/.pub-cache/bin
+ENV PATH="${PATH}:/usr/bin/dart/bin:/root/.pub-cache/bin"
 ```
 
 Mac OSX path:
@@ -39,7 +39,7 @@ RUN chmod +x dshell_install
 RUN ./dshell_install
 
 # TODO correct this path
-ENV PATH="${PATH}":/usr/bin/dart/bin:/root/.pub-cache/bin
+ENV PATH="${PATH}:/usr/bin/dart/bin:/root/.pub-cache/bin"
 ```
 
 ## Upgrading DShell in your docker image.
