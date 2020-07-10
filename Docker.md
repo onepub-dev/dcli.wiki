@@ -86,6 +86,11 @@ Alternatively you can install and run dshell directly from your cli:
 # Alpine
 If you are using an Alpine based Docker image then you will need to install gclibc.
 
+WARNING: There appear to be some issues around using alpine.
+I'm seeing network errors (error 69) running pub get. These generally happen toward the end of the process but occur about 80% of the time.
+You can reproduce them easily by running `pub cache repair`.
+My suspicion is that its because we are installing glibc when alpine uses mu libc.
+
 ```Dockerfile
 ENV GLIBC_VERSION 2.31-r0
 
@@ -99,6 +104,14 @@ RUN apk add --update curl && \
   echo 'hosts: files mdns4_minimal [NOTFOUND=return] dns mdns4' >> /etc/nsswitch.conf && \
   apk del curl && \
   rm -rf glibc.apk glibc-bin.apk /var/cache/apk/*
+
+# dshell requires ps command 
+RUN apk add --update procps
+RUN apk add --update wget
+
+# pub requires bash
+RUN apk add bash
+RUN apk add tar
 
 RUN apt-get install --no-install-recommends -y wget
 RUN wget https://github.com/bsutton/dshell/raw/master/bin/linux/dshell_install
