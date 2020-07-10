@@ -4,6 +4,7 @@ DShell includes an installer which installs Dart and DShell.
 ## Linux
 
 ```bash
+sudo apt-get install --no-install-recommends -y wget ca-certificates gnupg2
 wget https://raw.githubusercontent.com/bsutton/dshell/master/bin/linux/dshell_install
 chmod +x dshell_install
 ./dshell_install
