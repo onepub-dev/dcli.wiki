@@ -16,7 +16,7 @@ Just change the wget path to obtain the correct installer:
 
 Linux path
 ```docker
-RUN apt-get install --no-install-recommends -y wget ca-certificates
+RUN apt-get install --no-install-recommends -y wget ca-certificates gnupg2
 RUN wget https://github.com/bsutton/dshell/raw/master/bin/linux/dshell_install
 RUN chmod +x dshell_install
 RUN ./dshell_install
