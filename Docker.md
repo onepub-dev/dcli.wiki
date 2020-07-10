@@ -109,11 +109,10 @@ RUN apk add --update curl && \
 RUN apk add --update procps
 RUN apk add --update wget
 
-# pub requires bash
+# pub requires bash and tar
 RUN apk add bash
 RUN apk add tar
 
-RUN apt-get install --no-install-recommends -y wget
 RUN wget https://github.com/bsutton/dshell/raw/master/bin/linux/dshell_install
 RUN chmod +x dshell_install
 RUN ./dshell_install
