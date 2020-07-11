@@ -15,7 +15,7 @@ DShell uses symlinks to create virtual projects. To use symlinks without elevate
 
 ```cmd
 curl https://raw.githubusercontent.com/bsutton/dshell/master/bin/windows/dshell_install.exe -o dshell_install.exe
-dshell_install.exe
+./dshell_install.exe
 ```
 
 # Install manually
