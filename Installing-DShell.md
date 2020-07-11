@@ -11,6 +11,7 @@ chmod +x dshell_install
 ```
 
 # Windows
+DShell uses symlinks to create virtual projects. To use symlinks without elevated privileges you need to enable windows [developer mode](https://docs.microsoft.com/en-us/windows/uwp/get-started/enable-your-device-for-development?redirectedfrom=MSDN)
 
 ```cmd
 curl https://raw.githubusercontent.com/bsutton/dshell/master/bin/windows/dshell_install.exe -o dshell_install.exe
