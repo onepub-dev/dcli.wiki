@@ -81,7 +81,57 @@ The volume is mounted to `/home/scripts` within your dshell container.
 
 vi is included in the container.
 
-Alternatively you can install and run dshell directly from your cli:
+Alternatively you can install and run dshell directly from your cli.
+
+# git based dependencies
+dart allows you to include dependencies which are pulled from a git repo.
+
+dependencies:
+ gcloud_lib: 
+    git: 
+      url: git@bitbucket.org:bsutton/gcloud_lib.git
+      path: gcloud_lib
+
+If your git repository is public then you don't need to do anything special.
+
+If your git repository is private then calling `pub get` or attempting a `dshell compile` will fail with an auth error.
+
+If this is your scenario then you may need to make your .ssh keys available to the docker build.
+
+This blog article provide a details on how to achieve this.
+
+http://blog.oddbit.com/post/2019-02-24-docker-build-learns-about-secr/
+
+The shorter summary is:
+
+```dshell
+  var repo = 'yourdockerrepo';
+  var image = 'yourimage';
+  var version = '1.0.0';
+  setEnv('DOCKER_BUILDKIT', '1');
+  'docker build --ssh default -t $repo/$image:$version .'.run;
+```
+
+With in your docker file your FIRST line MUST be:
+```Dockerfile
+# syntax=docker/dockerfile:1.0.0-experimental
+...
+
+RUN apt-get update
+RUN apt-get install --no-install-recommends -y openssh-client
+
+# do you dshell install stuff here
+
+ENV GIT_REP=github.org
+# Give git access to your ssh keays
+RUN mkdir -m 700 /root/.ssh; 
+RUN touch -m 600 /root/.ssh/known_hosts; 
+RUN ssh-keyscan $GIT_REPO > /root/.ssh/known_hosts
+
+RUN --mount=type=ssh  dshell compile bin/cmd_dispatcher.dart -o  /home/build/target/cmd_dispatcher
+```
+
+
 
 # Alpine
 If you are using an Alpine based Docker image then you will need to install gclibc.
