@@ -42,6 +42,19 @@ RUN ./dshell_install
 ENV PATH="${PATH}:/usr/lib/dart/bin:/root/.pub-cache/bin"
 ```
 
+# Compiling a dart package
+Now you have dart and dshell in your container you will want to import a project and compile it.
+```
+# now lets compile a script.
+RUN mkdir -p /build/bin
+RUN mkdir -p /build/lib
+COPY pubspec.yaml /build
+COPY bin /build/bin/
+COPY lib /build/lib/
+# The --install option adds the compiled script to your path.
+dshell compile --install bin/<your script>
+```
+
 ## Upgrading DShell in your docker image.
 
 After building your docker image you may need to force an upgrade of the Dshell version.
