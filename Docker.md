@@ -20,7 +20,8 @@ RUN apt-get install --no-install-recommends -y wget ca-certificates gnupg2
 RUN wget https://github.com/bsutton/dshell/raw/master/bin/linux/dshell_install
 RUN chmod +x dshell_install
 RUN ./dshell_install
-ENV PATH="${PATH}:/usr/lib/dart/bin:/root/.pub-cache/bin"
+ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dshell/bin"
+
 ```
 
 Windows path:
@@ -29,7 +30,7 @@ RUN wget https://github.com/bsutton/dshell/raw/master/bin/windows/dshell_install
 RUN ./dshell_install.exe
 
 # TODO correct this path
-ENV PATH="${PATH}:/usr/lib/dart/bin:/root/.pub-cache/bin"
+ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dshell/bin"
 ```
 
 Mac OSX path:
@@ -39,7 +40,7 @@ RUN chmod +x dshell_install
 RUN ./dshell_install
 
 # TODO correct this path
-ENV PATH="${PATH}:/usr/lib/dart/bin:/root/.pub-cache/bin"
+ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dshell/bin"
 ```
 
 # Compiling a dart package
