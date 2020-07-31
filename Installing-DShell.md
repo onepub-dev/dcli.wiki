@@ -8,11 +8,18 @@ If you need to run dshell or dart related commands as part of your installer the
 
 How you do this varies by OS. After each of the below install instructions are OS specific details of updating your path which are ONLY required if you need the new path during the actual install.
 
+If you are using a dshell script to do the install (yes this is possible if you compile the script) then you can use:
+```
+Env().pathAppend('/usr/lib/dart/bin');
+Env().pathAppend('${HOME}/.pub-cache/bin');
+Env().pathAppend('${HOME}/.dshell/bin');
+```
+
 ## Linux
 
 ```bash
 sudo apt-get install --no-install-recommends -y wget ca-certificates gnupg2
-wget https://raw.githubusercontent.com/bsutton/dshell/master/bin/linux/dshell_install
+wget https://raw.githubusercontent.com/bsutton/dshell/master/bin/linux/dshell_install -O dshell_install
 chmod +x dshell_install
 ./dshell_install
 
