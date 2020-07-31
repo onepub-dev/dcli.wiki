@@ -22,9 +22,8 @@ RUN wget https://github.com/bsutton/dshell/raw/master/bin/linux/dshell_install
 RUN chmod +x dshell_install
 ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dshell/bin"
 RUN ./dshell_install
-
-
 ```
+
 
 Windows path:
 ```docker
