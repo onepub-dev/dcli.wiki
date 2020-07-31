@@ -1,6 +1,13 @@
 # Overview
 DShell includes an installer which installs Dart and DShell.
 
+## Path management.
+The installer will update the OS specific paths however as always you will need to restart your shell before the PATH is updated.
+
+If you need to run dshell or dart related commands as part of your installer then you need to update the path for your install script.
+
+How you do this varies by OS. After each of the below install instructions are OS specific details of updating your path which are ONLY required if you need the new path during the actual install.
+
 ## Linux
 
 ```bash
@@ -8,7 +15,12 @@ sudo apt-get install --no-install-recommends -y wget ca-certificates gnupg2
 wget https://raw.githubusercontent.com/bsutton/dshell/master/bin/linux/dshell_install
 chmod +x dshell_install
 ./dshell_install
+
 ```
+OS path changes if required during installation:
+
+export PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dshell/bin"
+
 
 # Windows
 DShell uses symlinks to create virtual projects. To use symlinks without elevated privileges you need to enable windows [developer mode](https://docs.microsoft.com/en-us/windows/uwp/get-started/enable-your-device-for-development?redirectedfrom=MSDN)
