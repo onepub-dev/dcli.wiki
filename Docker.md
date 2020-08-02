@@ -17,7 +17,7 @@ Just change the wget path to obtain the correct installer:
 Linux path
 ```docker
 RUN apt-get update
-RUN apt-get install --no-install-recommends -y wget ca-certificates gnupg2
+RUN apt-get install --no-install-recommends -y wget ca-certificates gnupg2 procps
 RUN wget https://github.com/bsutton/dshell/raw/master/bin/linux/dshell_install
 RUN chmod +x dshell_install
 ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dshell/bin"
