@@ -1,6 +1,6 @@
 # Overview
 
-The process for contributing to DShell is pretty standard.
+The process for contributing to DCli is pretty standard.
 
 Fork this github project and clone it to your local system.
 
@@ -13,24 +13,24 @@ know if the effort has gone stale.
 Make your code changes and submit a Pull Request.
 
 # No Futures
-You are likely to need to use futures under the hood but the user level API that DShell exposes MUST not expose any futures.
+You are likely to need to use futures under the hood but the user level API that DCli exposes MUST not expose any futures.
 Use waitForEx to absorb any futures.
 
 
 # Exceptions and exit code
-All exceptions thrown MUST be derived from DShellException.
+All exceptions thrown MUST be derived from DCliException.
 
 Invalid command line arguments MUST throw an exception that derives from  CommandLineException
 
 Exit codes are pure evil and they are the reason Exceptions were invented.
 
-If any OS command is called and it returns a non-zero exit code then you MUST throw an exception derived from DShellException.
+If any OS command is called and it returns a non-zero exit code then you MUST throw an exception derived from DCliException.
 
 # Global Settings
 The Settings class is the correct place to store any global settings.
 
 Note: 
-* dshell uses strong mode and as such ALL code MUST be fully typed. 
+* dcli uses strong mode and as such ALL code MUST be fully typed. 
 * Use of `dynamic` is almost never acceptable.
 
 # Things to check:
@@ -46,7 +46,7 @@ Note:
 
 
 # The development cycle
-Start by forking the dshell project on git hub
+Start by forking the dcli project on git hub
 
 https://help.github.com/en/github/getting-started-with-github/fork-a-repo
 
@@ -54,52 +54,52 @@ Now clone the fork to your local machine:
 
 ```
 cd ~
-git clone https://github.com/YOUR-USERNAME/dshell
+git clone https://github.com/YOUR-USERNAME/dcli
 ```
 
-You are now ready to start making a contribution to DShell.
+You are now ready to start making a contribution to DCli.
 
-As a developer and user of DShell you will want to maintain a running version of DShell and a your development version.
+As a developer and user of DCli you will want to maintain a running version of DCli and a your development version.
 
-DShell ships with a Docker container provides a cli specifically for running tests using your development source.
+DCli ships with a Docker container provides a cli specifically for running tests using your development source.
 
-The container mounts your local DShell source folder.
+The container mounts your local DCli source folder.
 This allows you to edit the source with your preferred editor (I use vscode) and run code and run test using the Docker cli.
 
 You can also run code directly in vscode
 
-The dshell source code ships with a no. of tools (written in dshell) to help you cycle between developer and user mode.
+The dcli source code ships with a no. of tools (written in dcli) to help you cycle between developer and user mode.
 
-The dshell tools are located under the dshell/tool directory.
+The dcli tools are located under the dcli/tool directory.
 
 ### activate_local.dart
 
-Running activate_local will update your dshell install to use your local source rather than the dshell installed into your pub-cache.
+Running activate_local will update your dcli install to use your local source rather than the dcli installed into your pub-cache.
 
-You MUST NOT run activate_local from within the dshell directory!!!
+You MUST NOT run activate_local from within the dcli directory!!!
 
 To run activate_local:
 
-If your dshell development tree is located at ~/dshell
+If your dcli development tree is located at ~/dcli
 ```
 cd ~
-dshell/tool/activate_local.dart --path ~/dshell
+dcli/tool/activate_local.dart --path ~/dcli
 ```
 
-To switch back to the pub-cache version of dshell
+To switch back to the pub-cache version of dcli
 ```
-pub global activate dshell
+pub global activate dcli
 ```
 
 ## Running unit tests.
 
-Running DShell unit tests can be a little tricky as they perform write operations on your file system.
-In particular the install unit tests will delete your dshell installation which is rather inconvenient.
+Running DCli unit tests can be a little tricky as they perform write operations on your file system.
+In particular the install unit tests will delete your dcli installation which is rather inconvenient.
 
-DShell ships with a number of tools to help you manage this problem.
+DCli ships with a number of tools to help you manage this problem.
 
-DShell unit tests are split into two folders.
-`dshell/tests` is the standard location for unit tests. 
+DCli unit tests are split into two folders.
+`dcli/tests` is the standard location for unit tests. 
 You can run these unit tests from within vscode using the standard unit test tools.
 
 These unit tests all write to your `/tmp` folder and are safe to run.
@@ -107,28 +107,28 @@ These unit tests all write to your `/tmp` folder and are safe to run.
 You can also run the unit tests from the cli by running:
 
 ```
-cd ~/dshell
+cd ~/dcli
 tool/run_unit_tests.dart
 ```
 Alternatively you can run the unit tests from a docker container as noted below.
 
 ## install unit_tests.
-The install unit_tests are located under `dshell/test_install`
+The install unit_tests are located under `dcli/test_install`
 
-These unit tests are, by design, destructive as they need to delete your current dshell install and recreated it.
+These unit tests are, by design, destructive as they need to delete your current dcli install and recreated it.
 
-To avoid interfering with your local system the Dshell source includes a number of docker containers to run your unit tests.
+To avoid interfering with your local system the DCli source includes a number of docker containers to run your unit tests.
 
-Under the `dshell/docker` folder you will find docker containers and dshell scripts to run those containers.
+Under the `dcli/docker` folder you will find docker containers and dcli scripts to run those containers.
 
-To run the install unit_test there are two containers and two dshell scripts.
+To run the install unit_test there are two containers and two dcli scripts.
 
 `install.local.df and install.local.dart`
 
-The install.local pair allow you to run the unit tests using your local dshell source.
+The install.local pair allow you to run the unit tests using your local dcli source.
 To run the install unit tests run:
 ```
-cd dshell/docker
+cd dcli/docker
 ./install.local.dart
 ```
 
@@ -136,12 +136,12 @@ cd dshell/docker
 
 This pair runs the install scripts by first cloning the git repo and running the scripts against the cloned repo.
 
-The docker file pulls the repo from the main dshell github site. You may want to modify the repo to point to your forked repo.
+The docker file pulls the repo from the main dcli github site. You may want to modify the repo to point to your forked repo.
 
-To run the dshell install unit tests from the cloned git repo run:
+To run the dcli install unit tests from the cloned git repo run:
 
 ```
-cd dshell/docker
+cd dcli/docker
 ./install.clone.dart
 ```
 
@@ -149,8 +149,8 @@ cd dshell/docker
 
 https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request
 
-Your PR should be created on a separate branch to allow it to be merged and tested against the DShell repository before we merge it into the DShell main branch.
+Your PR should be created on a separate branch to allow it to be merged and tested against the DCli repository before we merge it into the DCli main branch.
 
-To have your code changes accepted into the main DShell repository on github you will need to create a PR.
+To have your code changes accepted into the main DCli repository on github you will need to create a PR.
 
 

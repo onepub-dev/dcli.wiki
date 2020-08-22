@@ -1,85 +1,85 @@
 # Overview
-DShell includes an installer which installs Dart and DShell.
+DCli includes an installer which installs Dart and DCli.
 
 ## Path management.
 The installer will update the OS specific paths however as always you will need to restart your shell before the PATH is updated.
 
-If you need to run dshell or dart related commands as part of your installer then you need to update the path for your install script.
+If you need to run dcli or dart related commands as part of your installer then you need to update the path for your install script.
 
 How you do this varies by OS. After each of the below install instructions are OS specific details of updating your path which are ONLY required if you need the new path during the actual install.
 
-If you are using a dshell script to do the install (yes this is possible if you compile the script) then you can use:
+If you are using a dcli script to do the install (yes this is possible if you compile the script) then you can use:
 ```
 Env().pathAppend('/usr/lib/dart/bin');
 Env().pathAppend('${HOME}/.pub-cache/bin');
-Env().pathAppend('${HOME}/.dshell/bin');
+Env().pathAppend('${HOME}/.dcli/bin');
 ```
 
 ## Linux
 
 ```bash
 sudo apt-get install --no-install-recommends -y wget ca-certificates gnupg2
-wget https://raw.githubusercontent.com/bsutton/dshell/master/bin/linux/dshell_install -O dshell_install
-chmod +x dshell_install
-./dshell_install
+wget https://raw.githubusercontent.com/bsutton/dcli/master/bin/linux/dcli_install -O dcli_install
+chmod +x dcli_install
+./dcli_install
 
 ```
 OS path changes if required during installation:
 
-export PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dshell/bin"
+export PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dcli/bin"
 
 
 # Windows
-DShell uses symlinks to create virtual projects. To use symlinks without elevated privileges you need to enable windows [developer mode](https://docs.microsoft.com/en-us/windows/uwp/get-started/enable-your-device-for-development?redirectedfrom=MSDN)
+DCli uses symlinks to create virtual projects. To use symlinks without elevated privileges you need to enable windows [developer mode](https://docs.microsoft.com/en-us/windows/uwp/get-started/enable-your-device-for-development?redirectedfrom=MSDN)
 
 ```cmd
-curl https://raw.githubusercontent.com/bsutton/dshell/master/bin/windows/dshell_install.exe -o dshell_install.exe
-./dshell_install.exe
+curl https://raw.githubusercontent.com/bsutton/dcli/master/bin/windows/dcli_install.exe -o dcli_install.exe
+./dcli_install.exe
 ```
 
 # Install manually
-To install Dart and DShell manually:
+To install Dart and DCli manually:
 
 Install Dart as per:
 
 https://dart.dev/get-dart
 
-Once Dart is installed you can install DShell.
+Once Dart is installed you can install DCli.
 
 ```bash
-pub global activate dshell
-dshell install
+pub global activate dcli
+dcli install
 ```
 
-Now lets create and run our first DShell script.
+Now lets create and run our first DCli script.
 
-To create a script we can use the dshell create command.
+To create a script we can use the dcli create command.
 
 e.g.
 ```bash
-dshell create test.dart
+dcli create test.dart
 ```
-As part of the creation process we need to fetch the set of dependencies for your script. DShell starts a background process to fetch your dependencies.
+As part of the creation process we need to fetch the set of dependencies for your script. DCli starts a background process to fetch your dependencies.
 
 ```bash
 cli> mkdir dtest
 cli> cd dtest
-cli> dshell create test.dart
+cli> dcli create test.dart
 Creating project.
-DShell clean started in the background.
+DCli clean started in the background.
 
 To run your script:
   ./test.dart
 cli>
 ```
 
-The `dshell create test.dart` command creates a basic hello world script.
+The `dcli create test.dart` command creates a basic hello world script.
 
 If you cat/type the contents you should see:
 
 ```dart
-#! /usr/bin/env dshell
-import 'package:dshell/dshell.dart';
+#! /usr/bin/env dcli
+import 'package:dcli/dcli.dart';
 
 void main() {
   print("Hello World");

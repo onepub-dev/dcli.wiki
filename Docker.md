@@ -1,15 +1,15 @@
-DShell is designed to work with Docker.
+DCli is designed to work with Docker.
 
-DShell has a Docker image you can use directly or use in a Docker 'from' statement.
+DCli has a Docker image you can use directly or use in a Docker 'from' statement.
 
-You can also add DShell to an existing Dockerfile.
+You can also add DCli to an existing Dockerfile.
 
-# Adding DShell to your Dockerfile
+# Adding DCli to your Dockerfile
 
-You can add DShell to your own Dockerfile.
-This will allow you to run DShell scripts as part of the Docker deployment process as well as running DShell scripts within the final docker container.
+You can add DCli to your own Dockerfile.
+This will allow you to run DCli scripts as part of the Docker deployment process as well as running DCli scripts within the final docker container.
 
-DShell is installed into the root user (as is normal for a Docker container).
+DCli is installed into the root user (as is normal for a Docker container).
 Installers exist for Linux, Windows and Mac OSX.
 
 Just change the wget path to obtain the correct installer:
@@ -18,36 +18,36 @@ Linux path
 ```docker
 RUN apt-get update
 RUN apt-get install --no-install-recommends -y wget ca-certificates gnupg2 procps
-RUN wget https://github.com/bsutton/dshell/raw/master/bin/linux/dshell_install
-RUN chmod +x dshell_install
-ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dshell/bin"
-RUN ./dshell_install
+RUN wget https://github.com/bsutton/dcli/raw/master/bin/linux/dcli_install
+RUN chmod +x dcli_install
+ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dcli/bin"
+RUN ./dcli_install
 ```
 
 
 Windows path:
 ```docker
-RUN wget https://github.com/bsutton/dshell/raw/master/bin/windows/dshell_install
+RUN wget https://github.com/bsutton/dcli/raw/master/bin/windows/dcli_install
 # TODO correct this path
-ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dshell/bin"
-RUN ./dshell_install.exe
+ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dcli/bin"
+RUN ./dcli_install.exe
 
 
 ```
 
 Mac OSX path:
 ```docker
-RUN wget https://github.com/bsutton/dshell/raw/master/bin/osx/dshell_install
-RUN chmod +x dshell_install
+RUN wget https://github.com/bsutton/dcli/raw/master/bin/osx/dcli_install
+RUN chmod +x dcli_install
 # TODO correct this path
-ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dshell/bin"
-RUN ./dshell_install
+ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dcli/bin"
+RUN ./dcli_install
 
 
 ```
 
 # Compiling a dart package
-Now you have dart and dshell in your container you will want to import a project and compile it.
+Now you have dart and dcli in your container you will want to import a project and compile it.
 ```
 # now lets compile a script.
 RUN mkdir -p /build/bin
@@ -56,49 +56,49 @@ COPY pubspec.yaml /build
 COPY bin /build/bin/
 COPY lib /build/lib/
 # The --install option adds the compiled script to your path.
-dshell compile --install bin/<your script>
+dcli compile --install bin/<your script>
 ```
 
-## Upgrading DShell in your docker image.
+## Upgrading DCli in your docker image.
 
-After building your docker image you may need to force an upgrade of the Dshell version.
+After building your docker image you may need to force an upgrade of the DCli version.
 
-You can simply recreate your docker image or to save time you can just up use this one trick (sorry) to force docker to just rebuild the Dshell install (and subsequent steps in your docker file).
+You can simply recreate your docker image or to save time you can just up use this one trick (sorry) to force docker to just rebuild the DCli install (and subsequent steps in your docker file).
 
 Add the following line just before the call to wget.
 
-If you want to force an upgrade of DShell just increment the no. and run docker build.
+If you want to force an upgrade of DCli just increment the no. and run docker build.
 
 
 ```docker
 ARG PULL_LATEST_DSHELL_INSTALL=1
 ```
 
-# Using the DShell docker image
+# Using the DCli docker image
 
-A Docker image is available which can be used to create a DShell cli on your system without polluting your OS.
+A Docker image is available which can be used to create a DCli cli on your system without polluting your OS.
 
-The docker container presents a cli with dart and DShell pre-installed so you can experiment with DShell or deploy DShell to system instances.
+The docker container presents a cli with dart and DCli pre-installed so you can experiment with DCli or deploy DCli to system instances.
 
 To use the container:
 
 Create a volume so that your scripts are persistent:
 ```
-docker volume create dshell_scripts
+docker volume create dcli_scripts
 ```
-Attach to the DShell cli.
+Attach to the DCli cli.
 
 ```
-docker run -v dshell_scripts:/home/scripts --network host -it dshellfordart/dshell /bin/bash
+docker run -v dcli_scripts:/home/scripts --network host -it dclifordart/dcli /bin/bash
 bash:/> cd /home/scripts
-bash:/home/scripts> dshell create hellow.dart
+bash:/home/scripts> dcli create hellow.dart
 ```
 
-The volume is mounted to `/home/scripts` within your dshell container.
+The volume is mounted to `/home/scripts` within your dcli container.
 
 vi is included in the container.
 
-Alternatively you can install and run dshell directly from your cli.
+Alternatively you can install and run dcli directly from your cli.
 
 # git based dependencies
 dart allows you to include dependencies which are pulled from a git repo.
@@ -111,7 +111,7 @@ dependencies:
 
 If your git repository is public then you don't need to do anything special.
 
-If your git repository is private then calling `pub get` or attempting a `dshell compile` will fail with an auth error.
+If your git repository is private then calling `pub get` or attempting a `dcli compile` will fail with an auth error.
 
 If this is your scenario then you may need to make your .ssh keys available to the docker build.
 
@@ -121,7 +121,7 @@ http://blog.oddbit.com/post/2019-02-24-docker-build-learns-about-secr/
 
 The shorter summary is:
 
-```dshell
+```dcli
   var repo = 'yourdockerrepo';
   var image = 'yourimage';
   var version = '1.0.0';
@@ -137,7 +137,7 @@ With in your docker file your FIRST line MUST be:
 RUN apt-get update
 RUN apt-get install --no-install-recommends -y openssh-client
 
-# do you dshell install stuff here
+# do you dcli install stuff here
 
 ENV GIT_REP=github.org
 # Give git access to your ssh keays
@@ -145,7 +145,7 @@ RUN mkdir -m 700 /root/.ssh;
 RUN touch -m 600 /root/.ssh/known_hosts; 
 RUN ssh-keyscan $GIT_REPO > /root/.ssh/known_hosts
 
-RUN --mount=type=ssh  dshell compile bin/cmd_dispatcher.dart -o  /home/build/target/cmd_dispatcher
+RUN --mount=type=ssh  dcli compile bin/cmd_dispatcher.dart -o  /home/build/target/cmd_dispatcher
 ```
 
 
@@ -172,7 +172,7 @@ RUN apk add --update curl && \
   apk del curl && \
   rm -rf glibc.apk glibc-bin.apk /var/cache/apk/*
 
-# dshell requires ps command 
+# dcli requires ps command 
 RUN apk add --update procps
 RUN apk add --update wget
 
@@ -180,9 +180,9 @@ RUN apk add --update wget
 RUN apk add bash
 RUN apk add tar
 
-RUN wget https://github.com/bsutton/dshell/raw/master/bin/linux/dshell_install
-RUN chmod +x dshell_install
-RUN ./dshell_install
+RUN wget https://github.com/bsutton/dcli/raw/master/bin/linux/dcli_install
+RUN chmod +x dcli_install
+RUN ./dcli_install
 ENV PATH="${PATH}:/usr/bin/dart/bin:/root/.pub-cache/bin"
 
 ```

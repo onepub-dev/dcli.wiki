@@ -1,6 +1,6 @@
 # Releasing code
 
-DShell uses the package [pub_release](https://pub.dev/packages/pub_release#-analysis-tab-) (written in DShell) to create releases.
+DCli uses the package [pub_release](https://pub.dev/packages/pub_release#-analysis-tab-) (written in DCli) to create releases.
 
 Start by installing pub_release.
 
@@ -21,7 +21,7 @@ pub_release performs the following tasks
 Run pub_release
 
 ```bash
-cd ..../dshell
+cd ..../dcli
 pub_release
 ```
 
