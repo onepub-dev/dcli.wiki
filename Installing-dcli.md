@@ -19,7 +19,7 @@ Env().pathAppend('${HOME}/.dcli/bin');
 
 ```bash
 sudo apt-get install --no-install-recommends -y wget ca-certificates gnupg2
-wget https://raw.githubusercontent.com/bsutton/dcli/master/bin/linux/dcli_install -O dcli_install
+wget https://github.com/bsutton/dcli/releases/download/latest-linux/dcli_install -O dcli_install
 chmod +x dcli_install
 ./dcli_install
 
@@ -33,7 +33,7 @@ export PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dcli/
 DCli uses symlinks to create virtual projects. To use symlinks without elevated privileges you need to enable windows [developer mode](https://docs.microsoft.com/en-us/windows/uwp/get-started/enable-your-device-for-development?redirectedfrom=MSDN)
 
 ```cmd
-curl https://raw.githubusercontent.com/bsutton/dcli/master/bin/windows/dcli_install.exe -o dcli_install.exe
+curl https://github.com/bsutton/dcli/releases/download/latest-windows/dcli_install.exe -o dcli_install.exe
 ./dcli_install.exe
 ```
 
