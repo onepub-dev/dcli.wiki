@@ -37,7 +37,7 @@ RUN ./dcli_install.exe
 
 Mac OSX path:
 ```docker
-RUN wget https://github.com/bsutton/dcli/raw/master/bin/osx/dcli_install
+RUN wget wget https://github.com/bsutton/dcli/releases/download/latest-osx/dcli_install -O dcli_install
 RUN chmod +x dcli_install
 # TODO correct this path
 ENV PATH="${PATH}":/usr/lib/dart/bin:"${HOME}/.pub-cache/bin":"${HOME}/.dcli/bin"
