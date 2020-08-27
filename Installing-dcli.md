@@ -21,7 +21,7 @@ Env().pathAppend('${HOME}/.dcli/bin');
 sudo apt-get install --no-install-recommends -y wget ca-certificates gnupg2
 wget https://github.com/bsutton/dcli/releases/download/latest-linux/dcli_install -O dcli_install
 chmod +x dcli_install
-./dcli_install
+sudo ./dcli_install
 
 ```
 OS path changes if required during installation:
