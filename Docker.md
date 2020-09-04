@@ -16,7 +16,7 @@ Just change the wget path to obtain the correct installer:
 
 Linux path
 ```docker
-RUN apt-get update
+RUN apt-get -y update
 RUN apt-get install --no-install-recommends -y wget ca-certificates gnupg2 procps
 RUN wget https://github.com/bsutton/dcli/releases/download/latest-linux/dcli_install
 RUN chmod +x dcli_install
