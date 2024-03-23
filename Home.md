@@ -42,6 +42,13 @@ ct
 runs the full unit test and then publishes all the packages.
 
 * Outstanding issues - you can pick up an of the outstanding issues and raise a PR.
+  - Critical issues that need to be fixed:
+
+    https://github.com/onepub-dev/dcli/issues/237
+
+    https://github.com/onepub-dev/dcli/issues/236
+
+   
 
 
 
