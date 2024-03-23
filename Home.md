@@ -32,7 +32,7 @@ Documentation - the dcli manual is hosted on gitbooks. We need to update the doc
 Release process - I'm currently using pub_release to release packages this is a little clumsy. It would be good to have a git action which
 runs the full unit test and then publishes all the packages.
 
-
+Outstanding issues - you can pick up an of the outstanding issues and raise a PR.
 
 
 
