@@ -1,3 +1,39 @@
 The DCli documentation has been migrated to gitbooks at: [https://bsutton.gitbook.io/dcli/](https://bsutton.gitbook.io/dcli/)
 
 
+List of issues for dart 3.x support.
+
+Mailbox support on windows - complete
+
+NamedLock - create a waitFor Free version @tsavo-at-pieces is working on these.
+
+Fix the Git Hub Ci/CD Actions
+
+Run unit tests on each support platform and fix/report issues.
+
+Resolve PowerShell/Command issues - shell detection and privilege detection.
+
+Review API 
+ - look at each of the new ...Async function to ensure they are an appropriate fix.
+ - review withXXX functions with respect to async callbacks (which the linter fails to report as an error - hence the ...Async functions).
+ - the 'ask' function with respect to the user providing an async validation callback. - this won't work as 'ask' always makes a sync call to the validator.  
+
+Review package split up
+ - review what functions have been placed in each of the new packages (e.g. dcli_terminal) to ensure that functions have been placed
+  into appropriate packages.
+
+Find function - check is performance/correct behaviour and a large file system (scan from root).
+
+Test/Review the pubspec_manager package - This is pivotal to DCLI's release. Mostly complete (with a few missing features) I'm currently working on resolving an issue setting/getting a packages version number.
+
+Documentation - the dcli manual is hosted on gitbooks. We need to update the documentation to reflect the API changes as well as
+ re-write the intro given the new set of packages.
+
+Release process - I'm currently using pub_release to release packages this is a little clumsy. It would be good to have a git action which
+runs the full unit test and then publishes all the packages.
+
+
+
+
+
+
